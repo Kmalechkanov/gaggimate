@@ -45,20 +45,20 @@ void GaggiMateController::setup() {
     this->brewBtn = new DigitalInput(_config.brewButtonPin, [this](const bool state) { _comms.sendButtonState(0, state); });
     this->steamBtn = new DigitalInput(_config.steamButtonPin, [this](const bool state) { _comms.sendButtonState(1, state); });
 
-    // 4-Pin peripheral port
-    albaComms = new SoftWire(_config.sunriseSdaPin, _config.sunriseSclPin);
-    albaComms->setTxBuffer(albaSwTxBuffer, sizeof(albaSwTxBuffer));
-    albaComms->setRxBuffer(albaSwRxBuffer, sizeof(albaSwRxBuffer));
-    albaComms->setTimeout_ms(200);
-    albaComms->setDelay_us(20);
-    albaComms->begin();
-    this->ledController = new LedController(albaComms);
-    this->distanceSensor = new DistanceSensor(albaComms, [this](int distance) { _comms.sendTofMeasurement(distance); });
-    if (this->ledController->isAvailable()) {
-        _config.capabilites.ledControls = true;
-        _config.capabilites.tof = true;
-        _comms.onLedControl([this](uint8_t channel, uint8_t brightness) { ledController->setChannel(channel, brightness); });
-    }
+    // // 4-Pin peripheral port
+    // albaComms = new SoftWire(_config.sunriseSdaPin, _config.sunriseSclPin);
+    // albaComms->setTxBuffer(albaSwTxBuffer, sizeof(albaSwTxBuffer));
+    // albaComms->setRxBuffer(albaSwRxBuffer, sizeof(albaSwRxBuffer));
+    // albaComms->setTimeout_ms(200);
+    // albaComms->setDelay_us(20);
+    // albaComms->begin();
+    // this->ledController = new LedController(albaComms);
+    // this->distanceSensor = new DistanceSensor(albaComms, [this](int distance) { _comms.sendTofMeasurement(distance); });
+    // if (this->ledController->isAvailable()) {
+    //     _config.capabilites.ledControls = true;
+    //     _config.capabilites.tof = true;
+    //     _comms.onLedControl([this](uint8_t channel, uint8_t brightness) { ledController->setChannel(channel, brightness); });
+    // }
 
     gm::DeviceCapabilities capabilities = gaggimate_Capabilities_init_zero;
     capabilities.dimming = _config.capabilites.dimming;
@@ -95,6 +95,9 @@ void GaggiMateController::setup() {
         this->adc->setup();
         pressureSensor->setup();
         _comms.onPressureScale([this](float scale) { this->pressureSensor->setScale(scale); });
+    }
+    if (_config.capabilites.tof) {
+        // this->distanceSensor->setup();
     }
     // Set up thermal feedforward for main heater if pressure/dimming capability exists
     if (heater && _config.capabilites.dimming && _config.capabilites.pressure) {
