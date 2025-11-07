@@ -26,7 +26,7 @@ void GaggiMateController::setup() {
 
     this->thermocouple = new Max31855Thermocouple(
         _config.maxCsPin, _config.maxMisoPin, _config.maxSckPin, [this](float temperature) { /* noop */ },
-        [this]() { thermalRunawayShutdown(); });
+                [this]() { thermalRunawayShutdown(); });
     this->heater = new Heater(
         this->thermocouple, _config.heaterPin, [this]() { thermalRunawayShutdown(); },
         [this](float Kp, float Ki, float Kd, float Kff) { _comms.sendAutotuneResult(Kp, Ki, Kd, Kff); },
@@ -242,23 +242,18 @@ void GaggiMateController::loop() {
 void GaggiMateController::registerBoardConfig(ControllerConfig config) { configs.push_back(config); }
 
 void GaggiMateController::detectBoard() {
-    constexpr int MAX_DETECT_RETRIES = 3;
-    pinMode(DETECT_EN_PIN, OUTPUT);
-    pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
-
-    for (int attempt = 0; attempt < MAX_DETECT_RETRIES; attempt++) {
-        digitalWrite(DETECT_EN_PIN, HIGH);
-        delay(10); // Allow voltage to stabilize before ADC read
-        uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
-        digitalWrite(DETECT_EN_PIN, LOW);
-        int boardId = round(((float)millivolts) / 100.0f - 0.5f);
-        ESP_LOGI(LOG_TAG, "Board detect attempt %d/%d: ID=%d (raw: %d mV)", attempt + 1, MAX_DETECT_RETRIES, boardId, millivolts);
-        for (ControllerConfig config : configs) {
-            if (config.autodetectValue == boardId) {
-                _config = config;
-                ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
-                return;
-            }
+    // pinMode(DETECT_EN_PIN, OUTPUT);
+    // pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
+    // digitalWrite(DETECT_EN_PIN, HIGH);
+    // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
+    // digitalWrite(DETECT_EN_PIN, LOW);
+    // int boardId = round(((float)millivolts) / 100.0f - 0.5f);
+    ESP_LOGI(LOG_TAG, "Detected Board ID: %d", 3);
+    for (ControllerConfig config : configs) {
+        if (config.autodetectValue == 3) {
+            _config = config;
+            ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
+            return;
         }
         ESP_LOGW(LOG_TAG, "No match on attempt %d, retrying...", attempt + 1);
         delay(500);
