@@ -96,8 +96,11 @@ void GaggiMateController::setup() {
         pressureSensor->setup();
         _comms.onPressureScale([this](float scale) { this->pressureSensor->setScale(scale); });
     }
+    if (_config.capabilites.ledControls) {
+        this->ledController->setup();
+    }
     if (_config.capabilites.tof) {
-        // this->distanceSensor->setup();
+        this->distanceSensor->setup();
     }
     // Set up thermal feedforward for main heater if pressure/dimming capability exists
     if (heater && _config.capabilites.dimming && _config.capabilites.pressure) {
@@ -248,9 +251,10 @@ void GaggiMateController::detectBoard() {
     // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
     // digitalWrite(DETECT_EN_PIN, LOW);
     // int boardId = round(((float)millivolts) / 100.0f - 0.5f);
-    ESP_LOGI(LOG_TAG, "Detected Board ID: %d", 3);
+    int boardId = 3;
+    ESP_LOGI(LOG_TAG, "Detected Board ID: %d", boardId);
     for (ControllerConfig config : configs) {
-        if (config.autodetectValue == 3) {
+        if (config.autodetectValue == boardId) {
             _config = config;
             ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
             return;
