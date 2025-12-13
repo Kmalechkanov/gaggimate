@@ -4,8 +4,10 @@
 #include <display/util/ColorConversion.h>
 #include <utility>
 
-Settings::Settings() {
-    preferences.begin(PREFERENCES_KEY, true);
+Settings::Settings() {}
+
+void Settings::setup() {
+    preferences.begin();
     startupMode = preferences.getInt("sm", MODE_STANDBY);
     targetSteamTemp = preferences.getInt("ts", 145);
     targetWaterTemp = preferences.getInt("tw", 80);
@@ -500,7 +502,6 @@ void Settings::doSave() {
     }
     dirty = false;
     ESP_LOGI("Settings", "Saving settings");
-    preferences.begin(PREFERENCES_KEY, false);
     preferences.putInt("sm", startupMode);
     preferences.putInt("ts", targetSteamTemp);
     preferences.putInt("tw", targetWaterTemp);
