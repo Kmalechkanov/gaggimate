@@ -5,6 +5,7 @@
 #include <LittleFS.h>
 #include <SD_MMC.h>
 #include <cmath>
+#include <LittleFS.h>
 #include <ctime>
 #include <display/config.h>
 #include <display/core/constants.h>
@@ -38,14 +39,8 @@ const String LOG_TAG = F("Controller");
 void Controller::setup() {
     mode = settings.getStartupMode();
 
-    // Web assets are served from this partition. LittleFS (not SPIFFS): SPIFFS
-    // has no directory tree, so stat()/exists() is O(whole filesystem) and a
-    // miss scans every page -- the web handler does that synchronously in the
-    // async_tcp task for every request, which under a multi-tab load burst
-    // pegged CPU0 for >5s and tripped the task watchdog (reboot). LittleFS
-    // lookups are O(path). maxOpenFiles 16 for concurrent asset serving. [GM-90]
-    if (!LittleFS.begin(true, "/littlefs", 16)) {
-        Serial.println(F("An Error has occurred while mounting LittleFS"));
+    if (!LittleFS.begin(true)) {
+        Serial.println(F("An Error has occurred while mounting LittleFs"));
     }
 
 #ifndef GAGGIMATE_HEADLESS
@@ -53,14 +48,6 @@ void Controller::setup() {
 #endif
 
     pluginManager = new PluginManager();
-#ifndef GAGGIMATE_HEADLESS
-    ui = new DefaultUI(this, driver, pluginManager);
-    if (driver->supportsSDCard() && driver->installSDCard()) {
-        sdcard = true;
-        ESP_LOGI(LOG_TAG, "SD Card detected and mounted");
-        ESP_LOGI(LOG_TAG, "Used: %lluMB, Capacity: %lluMB", SD_MMC.usedBytes() / 1024 / 1024, SD_MMC.cardSize() / 1024 / 1024);
-    }
-#endif
     FS *fs = &LittleFS;
     if (sdcard) {
         fs = &SD_MMC;

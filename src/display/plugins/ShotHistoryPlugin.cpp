@@ -2,6 +2,7 @@
 
 #include <LittleFS.h>
 #include <SD_MMC.h>
+#include <LittleFS.h>
 #include <cmath>
 #include <display/core/Controller.h>
 #include <display/core/ProfileManager.h>
