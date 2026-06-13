@@ -11,7 +11,6 @@
 #include <display/core/zones.h>
 #include <display/drivers/AmoledDisplayDriver.h>
 #include <display/drivers/LilyGoDriver.h>
-#include <display/drivers/LilyGoTDisplayDriver.h>
 #include <display/drivers/LillyGoTDisplayLongDriver.h>
 #include <display/drivers/WaveshareDriver.h>
 #include <display/drivers/common/LV_Helper.h>
@@ -592,7 +591,7 @@ void DefaultUI::setupReactive() {
                           [=]() {
                               bool deactivated = true;
                               if (updateActive) {
-                                  setLabelTextFmtIfChanged(ui_InitScreen_mainLabel, "Updating...");
+                                  setLabelTextFmtIfChanged(ui_StandbyScreen_mainLabel, "Updating...");
                               } else if (protocolMismatch) {
                                   setLabelTextFmtIfChanged(ui_StandbyScreen_mainLabel, "Version mismatch, update %s",
                                                         (controller->getSystemInfo().protocolVersion > gm_proto::PROTOCOL_VERSION
@@ -600,10 +599,10 @@ void DefaultUI::setupReactive() {
                                                              : "controller"));
                               } else if (error) {
                                   if (controller->getError() == ERROR_CODE_RUNAWAY) {
-                                      setLabelTextFmtIfChanged(ui_InitScreen_mainLabel, "Temperature error, please restart");
+                                      setLabelTextFmtIfChanged(ui_StandbyScreen_mainLabel, "Temperature error, please restart");
                                   }
                               } else if (autotuning) {
-                                  setLabelTextFmtIfChanged(ui_InitScreen_mainLabel, "Autotuning...");
+                                  setLabelTextFmtIfChanged(ui_StandbyScreen_mainLabel, "Autotuning...");
                               } else if (waitingForController) {
                                   lv_label_set_text_fmt(ui_StandbyScreen_mainLabel, "Waiting for controller...");
                               } else {
@@ -691,7 +690,7 @@ void DefaultUI::setupReactive() {
             if (profileLoaded) {
                 _ui_flag_modify(ui_ProfileScreen_profileDetails, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_REMOVE);
                 _ui_flag_modify(ui_ProfileScreen_loadingSpinner, LV_OBJ_FLAG_HIDDEN, _UI_MODIFY_FLAG_ADD);
-                setLabelTextIfChanged(ui_ProfileScreen_profileName, favoritedProfiles[currentProfileIdx].label.c_str()));
+                setLabelTextIfChanged(ui_ProfileScreen_profileName, favoritedProfiles[currentProfileIdx].label.c_str());
                 setLabelTextIfChanged(ui_ProfileScreen_mainLabel, currentProfileIdx == 0 ? "Current profile" : "Select profile");
 
                 const auto minutes = static_cast<int>(favoritedProfiles[currentProfileIdx].getTotalDuration() / 60.0 - 0.5);
