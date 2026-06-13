@@ -10,6 +10,8 @@ bool LillyGoTDisplayLongDriver::isCompatible() {
 
 void LillyGoTDisplayLongDriver::init() {
     panel = new LilyGo_TDisplayLongPanel();
+    panel->setRotation(1);
+
     printf("LillyGoTDisplayLongDriver initialzing\n");
     if (!panel->begin()) {
         for (uint8_t i = 0; i < 20; i++) {

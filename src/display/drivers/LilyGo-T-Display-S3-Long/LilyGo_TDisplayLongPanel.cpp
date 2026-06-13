@@ -121,14 +121,14 @@ uint8_t LilyGo_TDisplayLongPanel::getPoint(int16_t *x_array, int16_t *y_array, u
         switch (_rotation) {
         case 1: // 90°
             x_array[i] = rawY;
-            y_array[i] = width() - rawX;
+            y_array[i] = height() - rawX;
             break;
         case 2: // 180°
             x_array[i] = width() - rawX;
             y_array[i] = height() - rawY;
             break;
         case 3: // 270°
-            x_array[i] = height() - rawY;
+            x_array[i] = width() - rawY;
             y_array[i] = rawX;
             break;
         default: // 0°
@@ -152,31 +152,69 @@ uint16_t LilyGo_TDisplayLongPanel::getBattVoltage(void) {
     return 0;
 }
 
+void rotate90_rgb565_clockwise(
+    const std::uint16_t* src,
+    std::uint16_t* dst,
+    std::size_t width,
+    std::size_t height)
+{
+    const std::size_t new_width = height;
+
+    for (std::size_t y = 0; y < height; ++y)
+    {
+        for (std::size_t x = 0; x < width; ++x)
+        {
+            const std::size_t src_index = y * width + x;
+
+            const std::size_t new_x = height - 1 - y;
+            const std::size_t new_y = x;
+
+            const std::size_t dst_index = new_y * new_width + new_x;
+
+            dst[dst_index] = src[src_index];
+        }
+    }
+}
+
 void LilyGo_TDisplayLongPanel::pushColors(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint16_t *data) {
     if (!(displayBus && display)) {
         return;
     }
 
-    int16_t startX = max((int16_t)0, (int16_t)x);
-    int16_t startY = max((int16_t)0, (int16_t)y);
-    int16_t clipW  = min((int16_t)(width  - (startX - x)), (int16_t)(TFT_HEIGHT  - startX));
-    int16_t clipH  = min((int16_t)(height - (startY - y)), (int16_t)(TFT_WIDTH - startY));
-
-    if (clipW <= 0 || clipH <= 0) {
-        printf("Nothing to draw (clipped completely outside screen)\n");
-        return;
-    }
-
-    // Rotate 90° clockwise: data[y*width + x] -> rotated[x*clipH + (clipH - y - 1)]
-    for (int16_t row = 0; row < clipH; row++) {
-        for (int16_t col = 0; col < clipW; col++) {
-            buffer[col * clipH + (clipH - row - 1)] = 
-                data[(row + (startY - y)) * width + (col + (startX - x))];
+    if (_rotation == 1) {
+        uint16_t *bufferRef = buffer; 
+        size_t rectSize = width * height;
+        if (rectSize > bufferSize) {
+            bufferRef = (uint16_t*)ps_malloc(rectSize * sizeof(uint16_t));
+            if (!bufferRef) return;
         }
-    }
 
-    // Draw rotated bitmap (width and height swapped)
-    display->draw16bitRGBBitmap(startX, startY, buffer, clipH, clipW);
+        rotate90_rgb565_clockwise(data, bufferRef, width, height);
+
+
+        uint16_t panel_x = 180 - y - height;
+        uint16_t panel_y = x;
+
+        display->draw16bitRGBBitmap(
+            panel_x,
+            panel_y,
+            bufferRef,
+            height,   // rotated width
+            width     // rotated height
+        );
+
+        if (bufferRef != buffer) {
+            free(bufferRef);
+        }
+    } else {
+        display->draw16bitRGBBitmap(
+            x,
+            y,
+            data,
+            width,
+            height
+        );
+    }
 }
 
 void LilyGo_TDisplayLongPanel::setRotation(uint8_t rotation) {
@@ -214,7 +252,7 @@ bool LilyGo_TDisplayLongPanel::initDisplay() {
             TFT_QSPI_D3   // D3
         );
 
-        display = new AXS15231(displayBus, TFT_QSPI_RST, 0 /*_rotation*/, false, TFT_WIDTH, TFT_HEIGHT); 
+        display = new AXS15231(displayBus, TFT_QSPI_RST, 0, false, TFT_WIDTH, TFT_HEIGHT); 
     }
     
     
