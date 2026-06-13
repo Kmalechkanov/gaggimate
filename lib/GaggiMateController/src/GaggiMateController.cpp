@@ -243,13 +243,13 @@ void GaggiMateController::detectBoard() {
     // pinMode(DETECT_EN_PIN, OUTPUT);
     // pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
 
-    for (int attempt = 0; attempt < MAX_DETECT_RETRIES; attempt++) {
+    // for (int attempt = 0; attempt < MAX_DETECT_RETRIES; attempt++) {
         // digitalWrite(DETECT_EN_PIN, HIGH);
         // delay(10); // Allow voltage to stabilize before ADC read
         // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
         // digitalWrite(DETECT_EN_PIN, LOW);
         int boardId = 3;
-        ESP_LOGI(LOG_TAG, "Board detect attempt %d/%d: ID=%d (raw: %d mV)", attempt + 1, MAX_DETECT_RETRIES, boardId, millivolts);
+        // ESP_LOGI(LOG_TAG, "Board detect attempt %d/%d: ID=%d (raw: %d mV)", attempt + 1, MAX_DETECT_RETRIES, boardId, millivolts);
         for (ControllerConfig config : configs) {
             if (config.autodetectValue == boardId) {
                 _config = config;
@@ -257,10 +257,10 @@ void GaggiMateController::detectBoard() {
                 return;
             }
         }
-        ESP_LOGW(LOG_TAG, "No match on attempt %d, retrying...", attempt + 1);
-        delay(500);
-    }
-    ESP_LOGE(LOG_TAG, "No compatible board detected after %d attempts. Restarting...", MAX_DETECT_RETRIES);
+        // ESP_LOGW(LOG_TAG, "No match on attempt %d, retrying...", attempt + 1);
+        // delay(500);
+    // }
+    // ESP_LOGE(LOG_TAG, "No compatible board detected after %d attempts. Restarting...", MAX_DETECT_RETRIES);
     delay(5000);
     ESP.restart();
 }
