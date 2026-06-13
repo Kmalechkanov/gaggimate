@@ -45,20 +45,20 @@ void GaggiMateController::setup() {
     this->brewBtn = new DigitalInput(_config.brewButtonPin, [this](const bool state) { _comms.sendButtonState(0, state); });
     this->steamBtn = new DigitalInput(_config.steamButtonPin, [this](const bool state) { _comms.sendButtonState(1, state); });
 
-    // // 4-Pin peripheral port
-    // albaComms = new SoftWire(_config.sunriseSdaPin, _config.sunriseSclPin);
-    // albaComms->setTxBuffer(albaSwTxBuffer, sizeof(albaSwTxBuffer));
-    // albaComms->setRxBuffer(albaSwRxBuffer, sizeof(albaSwRxBuffer));
-    // albaComms->setTimeout_ms(200);
-    // albaComms->setDelay_us(20);
-    // albaComms->begin();
-    // this->ledController = new LedController(albaComms);
-    // this->distanceSensor = new DistanceSensor(albaComms, [this](int distance) { _comms.sendTofMeasurement(distance); });
-    // if (this->ledController->isAvailable()) {
-    //     _config.capabilites.ledControls = true;
-    //     _config.capabilites.tof = true;
-    //     _comms.onLedControl([this](uint8_t channel, uint8_t brightness) { ledController->setChannel(channel, brightness); });
-    // }
+    // 4-Pin peripheral port
+    albaComms = new SoftWire(_config.sunriseSdaPin, _config.sunriseSclPin);
+    albaComms->setTxBuffer(albaSwTxBuffer, sizeof(albaSwTxBuffer));
+    albaComms->setRxBuffer(albaSwRxBuffer, sizeof(albaSwRxBuffer));
+    albaComms->setTimeout_ms(200);
+    albaComms->setDelay_us(20);
+    albaComms->begin();
+    this->ledController = new LedController(albaComms);
+    this->distanceSensor = new DistanceSensor(albaComms, [this](int distance) { _comms.sendTofMeasurement(distance); });
+    if (this->ledController->isAvailable()) {
+        _config.capabilites.ledControls = true;
+        _config.capabilites.tof = true;
+        _comms.onLedControl([this](uint8_t channel, uint8_t brightness) { ledController->setChannel(channel, brightness); });
+    }
 
     gm::DeviceCapabilities capabilities = gaggimate_Capabilities_init_zero;
     capabilities.dimming = _config.capabilites.dimming;
@@ -95,12 +95,6 @@ void GaggiMateController::setup() {
         this->adc->setup();
         pressureSensor->setup();
         _comms.onPressureScale([this](float scale) { this->pressureSensor->setScale(scale); });
-    }
-    if (_config.capabilites.ledControls) {
-        this->ledController->setup();
-    }
-    if (_config.capabilites.tof) {
-        this->distanceSensor->setup();
     }
     // Set up thermal feedforward for main heater if pressure/dimming capability exists
     if (heater && _config.capabilites.dimming && _config.capabilites.pressure) {
@@ -245,19 +239,23 @@ void GaggiMateController::loop() {
 void GaggiMateController::registerBoardConfig(ControllerConfig config) { configs.push_back(config); }
 
 void GaggiMateController::detectBoard() {
+    // constexpr int MAX_DETECT_RETRIES = 3;
     // pinMode(DETECT_EN_PIN, OUTPUT);
     // pinMode(DETECT_VALUE_PIN, INPUT_PULLDOWN);
-    // digitalWrite(DETECT_EN_PIN, HIGH);
-    // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
-    // digitalWrite(DETECT_EN_PIN, LOW);
-    // int boardId = round(((float)millivolts) / 100.0f - 0.5f);
-    int boardId = 3;
-    ESP_LOGI(LOG_TAG, "Detected Board ID: %d", boardId);
-    for (ControllerConfig config : configs) {
-        if (config.autodetectValue == boardId) {
-            _config = config;
-            ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
-            return;
+
+    for (int attempt = 0; attempt < MAX_DETECT_RETRIES; attempt++) {
+        // digitalWrite(DETECT_EN_PIN, HIGH);
+        // delay(10); // Allow voltage to stabilize before ADC read
+        // uint16_t millivolts = analogReadMilliVolts(DETECT_VALUE_PIN);
+        // digitalWrite(DETECT_EN_PIN, LOW);
+        int boardId = 3;
+        ESP_LOGI(LOG_TAG, "Board detect attempt %d/%d: ID=%d (raw: %d mV)", attempt + 1, MAX_DETECT_RETRIES, boardId, millivolts);
+        for (ControllerConfig config : configs) {
+            if (config.autodetectValue == boardId) {
+                _config = config;
+                ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
+                return;
+            }
         }
         ESP_LOGW(LOG_TAG, "No match on attempt %d, retrying...", attempt + 1);
         delay(500);
