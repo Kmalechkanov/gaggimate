@@ -1,8 +1,7 @@
 #include "DefaultUI.h"
-
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
+// #include <cstdarg>
+// #include <cstdio>
+// #include <cstring>
 
 #include <WiFi.h>
 #include <display/core/Controller.h>

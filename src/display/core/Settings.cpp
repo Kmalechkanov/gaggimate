@@ -8,56 +8,6 @@
 #include <nvs.h>
 #include <utility>
 
-Settings::Settings() {}
-
-// void Settings::setup() {
-//     preferences.begin();
-//     startupMode = preferences.getInt("sm", MODE_STANDBY);
-//     targetSteamTemp = preferences.getInt("ts", 145);
-//     targetWaterTemp = preferences.getInt("tw", 80);
-//     targetGrindVolume = preferences.getDouble("tgv", 18.0);
-//     targetGrindDuration = preferences.getInt("tgd", 25000);
-//     brewDelay = preferences.getDouble("del_br", 800.0);
-//     grindDelay = preferences.getDouble("del_gd", 1000.0);
-//     delayAdjust = preferences.getBool("del_ad", true);
-//     temperatureOffset = preferences.getInt("to", DEFAULT_TEMPERATURE_OFFSET);
-//     pressureScaling = preferences.getFloat("ps", DEFAULT_PRESSURE_SCALING);
-//     pid = preferences.getString("pid", DEFAULT_PID);
-//     pumpModelCoeffs = preferences.getString("pmc", DEFAULT_PUMP_MODEL_COEFFS);
-//     wifiSsid = preferences.getString("ws", "");
-//     wifiPassword = preferences.getString("wp", "");
-//     mdnsName = preferences.getString("mn", DEFAULT_MDNS_NAME);
-//     homekit = preferences.getBool("hk", false);
-//     volumetricTarget = preferences.getBool("vt", false);
-//     otaChannel = preferences.getString("oc", DEFAULT_OTA_CHANNEL);
-//     savedScale = preferences.getString("ssc", "");
-//     momentaryButtons = preferences.getBool("mb", false);
-//     boilerFillActive = preferences.getBool("bf_a", false);
-//     startupFillTime = preferences.getInt("bf_su", 5000);
-//     steamFillTime = preferences.getInt("bf_st", 5000);
-//     smartGrindActive = preferences.getBool("sg_a", false);
-//     smartGrindIp = preferences.getString("sg_i", "");
-//     smartGrindToggle = preferences.getBool("sg_t", false);
-//     smartGrindMode = preferences.getInt("sg_m", smartGrindToggle ? 1 : 0);
-//     homeAssistant = preferences.getBool("ha_a", false);
-//     homeAssistantIP = preferences.getString("ha_i", "");
-//     homeAssistantPort = preferences.getInt("ha_p", 1883);
-//     homeAssistantTopic = preferences.getString("ha_t", DEFAULT_HOME_ASSISTANT_TOPIC);
-//     homeAssistantUser = preferences.getString("ha_u", "");
-//     homeAssistantPassword = preferences.getString("ha_pw", "");
-//     standbyTimeout = preferences.getInt("sbt", DEFAULT_STANDBY_TIMEOUT_MS);
-//     timezone = preferences.getString("tz", DEFAULT_TIMEZONE);
-//     clock24hFormat = preferences.getBool("clk_24h", true);
-//     selectedProfile = preferences.getString("sp", "");
-//     startupProfile = preferences.getString("sup", ""); // Empty = last used profile
-//     favoritedProfiles = explode(preferences.getString("fp", ""), ',');
-//     profileOrder = explode(preferences.getString("po", ""), ',');
-//     steamPumpPercentage = preferences.getFloat("spp", DEFAULT_STEAM_PUMP_PERCENTAGE);
-//     steamPumpCutoff = preferences.getFloat("spc", DEFAULT_STEAM_PUMP_CUTOFF);
-//     historyIndex = preferences.getInt("hi", 0);
-//     autowakeupEnabled = preferences.getBool("ab_en", false);
-
-
 std::vector<AutoWakeupSchedule> parseAutoWakeupSchedules(const String &serialized) {
     std::vector<AutoWakeupSchedule> schedules;
     int start = 0;

@@ -3,7 +3,6 @@
 #define SETTINGS_H
 
 #include <Arduino.h>
-#include "FilePreferences.cpp"
 #include <LedEffect.h>
 #include <MachineHardwareSettings.h>
 #include <Preferences.h>
@@ -99,7 +98,6 @@ using SettingsCallback = std::function<void(Settings *)>;
 class Settings {
   public:
     Settings();
-    void setup();
 
     void batchUpdate(const SettingsCallback &callback);
     bool save(bool noDelay = false);
@@ -494,8 +492,6 @@ class Settings {
     void setMinPumpPower(float minPumpPower);
 
   private:
-    FilePreferences preferences;
-    bool dirty = false;
     std::mutex saveMutex;
     Preferences preferences;
     PropertyRegistry registry; // must precede the properties, they register themselves here

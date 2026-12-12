@@ -6,7 +6,6 @@
 #include <SD_MMC.h>
 #include <algorithm>
 #include <cmath>
-#include <LittleFS.h>
 #include <ctime>
 #include <display/config.h>
 #include <display/core/constants.h>
@@ -60,24 +59,34 @@ float normalizeWeightForDisplay(double measurement) {
 void Controller::setup() {
     mode = MODE_STANDBY;
 
-    if (!LittleFS.begin(false)) {
-        ESP_LOGI(LOG_TAG, "LittleFS mount failed, formatting...");
-        if (!LittleFS.format()) {
-            ESP_LOGI(LOG_TAG, "LittleFS FORMAT FAILED (fatal)");
-            while (true) {
-                delay(1000);
-            }
-        }
-        if (!LittleFS.begin(false)) {
-            ESP_LOGI(LOG_TAG, "LittleFS mount failed after format (fatal)");
-            while (true) {
-                delay(1000);
-            }
-        }
+    // Web assets are served from this partition. LittleFS (not SPIFFS): SPIFFS
+    // has no directory tree, so stat()/exists() is O(whole filesystem) and a
+    // miss scans every page -- the web handler does that synchronously in the
+    // async_tcp task for every request, which under a multi-tab load burst
+    // pegged CPU0 for >5s and tripped the task watchdog (reboot). LittleFS
+    // lookups are O(path). maxOpenFiles 16 for concurrent asset serving. [GM-90]
+    if (!LittleFS.begin(true, "/littlefs", 16)) {
+        Serial.println(F("An Error has occurred while mounting LittleFS"));
     }
-    ESP_LOGI(LOG_TAG, "LittleFS mounted successfully");
+    
+    // if (!LittleFS.begin(false)) {
+    //     ESP_LOGI(LOG_TAG, "LittleFS mount failed, formatting...");
+    //     if (!LittleFS.format()) {
+    //         ESP_LOGI(LOG_TAG, "LittleFS FORMAT FAILED (fatal)");
+    //         while (true) {
+    //             delay(1000);
+    //         }
+    //     }
+    //     if (!LittleFS.begin(false)) {
+    //         ESP_LOGI(LOG_TAG, "LittleFS mount failed after format (fatal)");
+    //         while (true) {
+    //             delay(1000);
+    //         }
+    //     }
+    // }
+    // ESP_LOGI(LOG_TAG, "LittleFS mounted successfully");
 
-    settings.setup();
+    // settings.setup();
 
     setupPanel();
 
@@ -132,7 +141,7 @@ void Controller::setup() {
         pluginManager->registerPlugin(&SmartDose);
     }
     pluginManager->registerPlugin(new LedControlPlugin());
-    // pluginManager->registerPlugin(new AutoWakeupPlugin());
+    pluginManager->registerPlugin(new AutoWakeupPlugin());
     pluginManager->registerPlugin(new CleaningSchedulePlugin());
     pluginManager->registerPlugin(new SetupWizardPlugin());
     pluginManager->setup(this);
