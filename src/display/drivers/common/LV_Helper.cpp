@@ -66,6 +66,15 @@ const char *lvgl_helper_get_fs_filename(const char *filename) {
     return path.c_str();
 }
 
+static void alignRedrawArea(lv_disp_drv_t *, lv_area_t *area) {
+    // LVGL clips the invalidated area first. Both panel dimensions are even.
+    // Expand before rendering so the flush buffer includes the extra edge pixels.
+    area->x1 &= ~1;
+    area->y1 &= ~1;
+    area->x2 |= 1;
+    area->y2 |= 1;
+}
+
 void beginLvglHelper(Display &board, bool debug) {
 
     lv_init();
@@ -93,6 +102,7 @@ void beginLvglHelper(Display &board, bool debug) {
     disp_drv.hor_res = board.width();
     disp_drv.ver_res = board.height();
     disp_drv.flush_cb = disp_flush;
+    disp_drv.rounder_cb = board.requiresEvenRedrawArea() ? alignRedrawArea : nullptr;
     disp_drv.draw_buf = &draw_buf;
     disp_drv.full_refresh = 0;
     disp_drv.direct_mode = board.supportsDirectMode();

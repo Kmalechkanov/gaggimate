@@ -23,3 +23,6 @@ sim_data/
 out/
 
 web/store
+ui/cache
+ui/backup
+ui/autosave

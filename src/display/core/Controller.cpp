@@ -226,13 +226,15 @@ void Controller::setupPanel() {
     // and skip the multi-second probing chain on subsequent boots (GM-140).
     Preferences panelPrefs;
     panelPrefs.begin("panel", false);
-    uint8_t model = panelPrefs.getUChar("driver", PANEL_UNKNOWN);
+    panelPrefs.putUChar("driver", PANEL_LILYGO_LONG);
+    uint8_t model = panelPrefs.getUChar("driver", PANEL_LILYGO_LONG);
     if (model != PANEL_UNKNOWN) {
         // Drop the cache before init so a crash here falls back to full detection
         panelPrefs.remove("driver");
         switch (model) {
         case PANEL_LILYGO_LONG:
             driver = LillyGoTDisplayLongDriver::getInstance();
+            break;
         case PANEL_LILYGO:
             driver = LilyGoDriver::getInstance();
             break;
