@@ -32,6 +32,7 @@ bool Max31855Thermocouple::isErrorState() { return temperature <= 0 || errorCoun
 
 void Max31855Thermocouple::setup() {
     spi.begin(sckPin, misoPin, -1, csPin);
+    // Software SPI on our own pins; starting the hardware bus would claim GPIO11-13, which carry the display UART.
     pinMode(csPin, OUTPUT);
     digitalWrite(csPin, HIGH);
     delay(500);
