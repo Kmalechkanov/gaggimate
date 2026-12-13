@@ -20,13 +20,13 @@ jobs:
     env:
       GAGGIMATE_FORK_VERSION: v1.6.2-lego-${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -41,7 +41,7 @@ jobs:
           cp .pio/build/display-long/firmware.bin ota/display-firmware.bin
           cp .pio/build/controller/firmware.bin ota/board-firmware.bin
           printf '%s\n' "$GAGGIMATE_FORK_VERSION" > ota/version.txt
-      - uses: actions/upload-artifact@v8
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: lego-ota-${{ env.GAGGIMATE_FORK_VERSION }}
           path: ota/
