@@ -36,16 +36,11 @@ typedef struct _objects_t {
     lv_obj_t *new_profile_screen;
     lv_obj_t *welcome_screen;
     lv_obj_t *brew_dials;
-    lv_obj_t *brew_dials__temp_gauge;
-    lv_obj_t *brew_dials__temp_gauge_full;
-    lv_obj_t *brew_dials__pressure_gauge;
-    lv_obj_t *brew_dials__standby_icon;
     lv_obj_t *brew_dials__menu_icon;
     lv_obj_t *brew_dials__temp_icon;
     lv_obj_t *brew_dials__pressure_icon;
     lv_obj_t *brew_dials__pressure_text;
     lv_obj_t *brew_dials__temp_text;
-    lv_obj_t *brew_dials__temp_text_full;
     lv_obj_t *obj0;
     lv_obj_t *obj0__steam_switch_on;
     lv_obj_t *obj0__scale_lost;
@@ -55,27 +50,17 @@ typedef struct _objects_t {
     lv_obj_t *obj0__temp_unstable;
     lv_obj_t *obj0__clean_pending;
     lv_obj_t *status_dials;
-    lv_obj_t *status_dials__temp_gauge;
-    lv_obj_t *status_dials__temp_gauge_full;
-    lv_obj_t *status_dials__pressure_gauge;
-    lv_obj_t *status_dials__standby_icon;
     lv_obj_t *status_dials__menu_icon;
     lv_obj_t *status_dials__temp_icon;
     lv_obj_t *status_dials__pressure_icon;
     lv_obj_t *status_dials__pressure_text;
     lv_obj_t *status_dials__temp_text;
-    lv_obj_t *status_dials__temp_text_full;
     lv_obj_t *new_menu_dials;
-    lv_obj_t *new_menu_dials__temp_gauge;
-    lv_obj_t *new_menu_dials__temp_gauge_full;
-    lv_obj_t *new_menu_dials__pressure_gauge;
-    lv_obj_t *new_menu_dials__standby_icon;
     lv_obj_t *new_menu_dials__menu_icon;
     lv_obj_t *new_menu_dials__temp_icon;
     lv_obj_t *new_menu_dials__pressure_icon;
     lv_obj_t *new_menu_dials__pressure_text;
     lv_obj_t *new_menu_dials__temp_text;
-    lv_obj_t *new_menu_dials__temp_text_full;
     lv_obj_t *obj1;
     lv_obj_t *obj1__steam_switch_on;
     lv_obj_t *obj1__scale_lost;
@@ -85,60 +70,35 @@ typedef struct _objects_t {
     lv_obj_t *obj1__temp_unstable;
     lv_obj_t *obj1__clean_pending;
     lv_obj_t *steam_dials;
-    lv_obj_t *steam_dials__temp_gauge;
-    lv_obj_t *steam_dials__temp_gauge_full;
-    lv_obj_t *steam_dials__pressure_gauge;
-    lv_obj_t *steam_dials__standby_icon;
     lv_obj_t *steam_dials__menu_icon;
     lv_obj_t *steam_dials__temp_icon;
     lv_obj_t *steam_dials__pressure_icon;
     lv_obj_t *steam_dials__pressure_text;
     lv_obj_t *steam_dials__temp_text;
-    lv_obj_t *steam_dials__temp_text_full;
     lv_obj_t *water_dials;
-    lv_obj_t *water_dials__temp_gauge;
-    lv_obj_t *water_dials__temp_gauge_full;
-    lv_obj_t *water_dials__pressure_gauge;
-    lv_obj_t *water_dials__standby_icon;
     lv_obj_t *water_dials__menu_icon;
     lv_obj_t *water_dials__temp_icon;
     lv_obj_t *water_dials__pressure_icon;
     lv_obj_t *water_dials__pressure_text;
     lv_obj_t *water_dials__temp_text;
-    lv_obj_t *water_dials__temp_text_full;
     lv_obj_t *grind_dials;
-    lv_obj_t *grind_dials__temp_gauge;
-    lv_obj_t *grind_dials__temp_gauge_full;
-    lv_obj_t *grind_dials__pressure_gauge;
-    lv_obj_t *grind_dials__standby_icon;
     lv_obj_t *grind_dials__menu_icon;
     lv_obj_t *grind_dials__temp_icon;
     lv_obj_t *grind_dials__pressure_icon;
     lv_obj_t *grind_dials__pressure_text;
     lv_obj_t *grind_dials__temp_text;
-    lv_obj_t *grind_dials__temp_text_full;
     lv_obj_t *obj2;
-    lv_obj_t *obj2__temp_gauge;
-    lv_obj_t *obj2__temp_gauge_full;
-    lv_obj_t *obj2__pressure_gauge;
-    lv_obj_t *obj2__standby_icon;
     lv_obj_t *obj2__menu_icon;
     lv_obj_t *obj2__temp_icon;
     lv_obj_t *obj2__pressure_icon;
     lv_obj_t *obj2__pressure_text;
     lv_obj_t *obj2__temp_text;
-    lv_obj_t *obj2__temp_text_full;
     lv_obj_t *profile_dials_1;
-    lv_obj_t *profile_dials_1__temp_gauge;
-    lv_obj_t *profile_dials_1__temp_gauge_full;
-    lv_obj_t *profile_dials_1__pressure_gauge;
-    lv_obj_t *profile_dials_1__standby_icon;
     lv_obj_t *profile_dials_1__menu_icon;
     lv_obj_t *profile_dials_1__temp_icon;
     lv_obj_t *profile_dials_1__pressure_icon;
     lv_obj_t *profile_dials_1__pressure_text;
     lv_obj_t *profile_dials_1__temp_text;
-    lv_obj_t *profile_dials_1__temp_text_full;
     lv_obj_t *obj3;
     lv_obj_t *touch_icon;
     lv_obj_t *time;
@@ -336,62 +296,6 @@ typedef struct _objects_t {
 
 extern objects_t objects;
 
-typedef struct {
-    lv_meter_scale_t *scale;
-    lv_meter_indicator_t *indicator;
-    lv_meter_indicator_t *indicator1;
-    lv_meter_indicator_t *indicator2;
-    lv_meter_scale_t *scale1;
-    lv_meter_indicator_t *indicator3;
-    lv_meter_indicator_t *indicator4;
-    lv_meter_indicator_t *indicator5;
-    lv_meter_scale_t *scale2;
-    lv_meter_indicator_t *indicator6;
-    lv_meter_indicator_t *indicator7;
-    lv_meter_indicator_t *indicator8;
-} user_widget_dials_state_t;
-
-typedef struct {
-    user_widget_dials_state_t brew_dials;
-} screen_brew_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t status_dials;
-} screen_status_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t new_menu_dials;
-} screen_menu_screen_new_state_t;
-
-typedef struct {
-    user_widget_dials_state_t steam_dials;
-} screen_steam_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t water_dials;
-} screen_water_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t grind_dials;
-} screen_grind_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t dials1_state;
-} screen_info_screen_state_t;
-
-typedef struct {
-    user_widget_dials_state_t profile_dials_1;
-} screen_new_profile_screen_state_t;
-
-extern screen_brew_screen_state_t screen_brew_screen_state;
-extern screen_status_screen_state_t screen_status_screen_state;
-extern screen_menu_screen_new_state_t screen_menu_screen_new_state;
-extern screen_steam_screen_state_t screen_steam_screen_state;
-extern screen_water_screen_state_t screen_water_screen_state;
-extern screen_grind_screen_state_t screen_grind_screen_state;
-extern screen_info_screen_state_t screen_info_screen_state;
-extern screen_new_profile_screen_state_t screen_new_profile_screen_state;
-
 void create_screen_standby_screen();
 void delete_screen_standby_screen();
 void tick_screen_standby_screen();
@@ -432,8 +336,8 @@ void create_screen_welcome_screen();
 void delete_screen_welcome_screen();
 void tick_screen_welcome_screen();
 
-void create_user_widget_dials(lv_obj_t *parent_obj, void *flowState, int startWidgetIndex, user_widget_dials_state_t *state);
-void tick_user_widget_dials(void *flowState, int startWidgetIndex, user_widget_dials_state_t *state);
+void create_user_widget_dials(lv_obj_t *parent_obj, void *flowState, int startWidgetIndex);
+void tick_user_widget_dials(void *flowState, int startWidgetIndex);
 
 void create_user_widget_warnings(lv_obj_t *parent_obj, void *flowState, int startWidgetIndex);
 void tick_user_widget_warnings(void *flowState, int startWidgetIndex);
