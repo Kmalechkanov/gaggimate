@@ -56,7 +56,7 @@
             ESP_LOGI(TAG, "base_url %s\n", _latest_url.c_str());
 
             auto last_slash = _latest_url.lastIndexOf('/', _latest_url.length() - 2);
-            auto semver_str = _latest_url.substring(last_slash + 2);
+            auto semver_str = _latest_url.substring(last_slash + 1);
             if (semver_str.length() > 64) { // sanity limit
                 ESP_LOGW(TAG, "semver_str too long, skipping");
                 return;
