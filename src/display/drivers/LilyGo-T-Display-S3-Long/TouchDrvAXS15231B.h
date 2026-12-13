@@ -10,4 +10,8 @@ public:
     const char *getModelName();
 
 private:
+    bool contactActive = false;
+    unsigned long lastReadAt = 0;
+    int16_t lastX = 0;
+    int16_t lastY = 0;
 };

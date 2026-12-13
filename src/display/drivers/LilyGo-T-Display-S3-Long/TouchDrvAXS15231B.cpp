@@ -17,8 +17,7 @@
 
 static const uint8_t read_touchpad_cmd[] = {0xB5, 0xAB, 0xA5, 0x5A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00};
 
-static uint8_t Image_Flag = 0;
-static size_t CycleTime = 0;
+static constexpr unsigned long TOUCH_POLL_INTERVAL_MS = 20;
 
 std::shared_ptr<Arduino_IIC_DriveBus> IIC_Bus =
     std::make_shared<Arduino_HWIIC>(TOUCH_IICSDA, TOUCH_IICSCL, &Wire);
@@ -41,35 +40,29 @@ bool TouchDrvAXS15231B::begin() {
 }
 
 bool TouchDrvAXS15231B::isPressed() {
-    return Touch_INT;
+    return Touch_INT || contactActive;
 }
 
 uint8_t TouchDrvAXS15231B::getPoint(int16_t *x_array, int16_t *y_array, uint8_t get_point) {
-    Touch_INT = false;
-    uint8_t temp_buf[8] = {0};
+    const unsigned long now = millis();
+    if (!contactActive || now - lastReadAt >= TOUCH_POLL_INTERVAL_MS) {
+        // A touch interrupt starts polling. Keep reading until contact ends.
+        Touch_INT = false;
+        lastReadAt = now;
+        uint8_t report[8] = {};
+        const bool readOk = IIC_Bus->IIC_ReadCData_Data(0x3B, read_touchpad_cmd, sizeof(read_touchpad_cmd),
+                                                      report, sizeof(report));
+        contactActive = readOk && report[1] == 1 && (report[2] >> 4) == 0x08;
+        if (!contactActive)
+            return 0;
 
-    if (millis() > CycleTime)
-    {
-        IIC_Bus->IIC_ReadCData_Data(0x3B, read_touchpad_cmd, sizeof(read_touchpad_cmd),
-                                    temp_buf, sizeof(temp_buf));
-
-        CycleTime = millis() + 20;
+        lastX = ((report[4] & 0x0F) << 8) | report[5];
+        lastY = LCD_HEIGHT - (((report[2] & 0x0F) << 8) | report[3]);
     }
 
-    uint8_t fingers_number = temp_buf[1];
-    uint8_t touch_event = temp_buf[2] >> 4;
-    
-    if ((fingers_number == 1) && (touch_event == 0x08)) // Touch inspection and judgment
-    {
-        uint16_t touch_x = ((uint16_t)(temp_buf[4] & 0x0F) << 8) | (uint16_t)temp_buf[5];
-        uint16_t touch_y = LCD_HEIGHT - (((uint16_t)(temp_buf[2] & 0B00001111) << 8) | (uint16_t)temp_buf[3]);
-
-        *x_array = touch_x;
-        *y_array = touch_y;
-        return 1;
-    }
-
-    return 0;
+    *x_array = lastX;
+    *y_array = lastY;
+    return 1;
 }
 
 
