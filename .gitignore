@@ -10,6 +10,7 @@ data/w
 .codebuddy
 src/version.h
 src/display/ui/default/lvgl/project.info
+/dumb/*
 # Generated web UI bundle embedded into firmware flash (scripts/embed_webui.py)
 src/display/webassets/
 # Generated CA bundle (scripts/gen_ca_bundle.py from lib/OTA/certs/ca_roots.pem)
@@ -22,3 +23,6 @@ sim_data/
 out/
 
 web/store
+ui/cache
+ui/backup
+ui/autosave

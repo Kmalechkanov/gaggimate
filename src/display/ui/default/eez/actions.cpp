@@ -302,7 +302,7 @@ void action_on_screen_load(lv_event_t *e) {
     applyClickArea(objects.btn_grind_1, 15);
     applyClickArea(objects.btn_settings_1, 15);
     applyClickArea(objects.info_btn, 15);
-    applyClickArea(objects.new_menu_dials__standby_icon, 20);
+    // applyClickArea(objects.new_menu_dials__standby_icon, 20);
     applyClickArea(objects.standby_btn, 20);
     applyClickArea(objects.brew_dials__menu_icon, 20);
     applyClickArea(objects.status_dials__menu_icon, 20);
@@ -349,6 +349,17 @@ void action_on_screen_swipe(lv_event_t *e) {
     lv_event_code_t event_code = lv_event_get_code(e);
 
     if (event_code == LV_EVENT_GESTURE) {
+        if (eez_flow_get_current_screen() == SCREEN_ID_MENU_SCREEN_NEW) {
+            if (lv_indev_get_gesture_dir(lv_indev_get_act()) == LV_DIR_RIGHT) {
+                lv_indev_wait_release(lv_indev_get_act());
+                action_on_standby(e);
+            } else if (lv_indev_get_gesture_dir(lv_indev_get_act()) == LV_DIR_LEFT) {
+                lv_indev_wait_release(lv_indev_get_act());
+                action_on_info_screen(e);
+            }
+            return;
+        }
+
         if (lv_indev_get_gesture_dir(lv_indev_get_act()) == LV_DIR_TOP) {
             lv_indev_wait_release(lv_indev_get_act());
             action_on_menu_click(e);

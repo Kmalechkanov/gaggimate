@@ -12,6 +12,7 @@
   "frameworks": "arduino",
   "platforms": ["esp32"],
   "dependencies": {
+    "LittleFS": "*",
     "NanoPbComm": "file://lib/NanoPbComm",
     "nanopb/Nanopb": "^0.4.9",
     "overrides": "file://lib/overrides",

@@ -6,6 +6,11 @@ import tempfile
 Import("env")
 
 def get_firmware_specifier_build_flag():
+    release_version = os.environ.get("GAGGIMATE_FORK_VERSION")
+    if release_version:
+        print("Build version: " + release_version)
+        return '#define BUILD_GIT_VERSION "' + release_version + '"'
+
     # Only v* release tags count; nightly, db and one-off release tags (scripts/release.sh) must not leak into the version.
     ret = subprocess.run(["git", "describe", "--tags", "--dirty", "--match", "v*"], stdout=subprocess.PIPE, text=True)
     build_version = ret.stdout.strip()

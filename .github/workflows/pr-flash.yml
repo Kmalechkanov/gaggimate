@@ -52,14 +52,14 @@ jobs:
         mv .pio/build/controller/bootloader.bin out/board-bootloader.bin
     - name: Build display
       run: |
-        pio run -e display
-        mv .pio/build/display/firmware.bin out/display-firmware.bin
-        mv .pio/build/display/partitions.bin out/display-partitions.bin
-        mv .pio/build/display/bootloader.bin out/display-bootloader.bin
+        pio run -e display-long
+        mv .pio/build/display-long/firmware.bin out/display-firmware.bin
+        mv .pio/build/display-long/partitions.bin out/display-partitions.bin
+        mv .pio/build/display-long/bootloader.bin out/display-bootloader.bin
     - name: Build display FS
       run: |
-        pio run -t buildfs -e display
-        cp .pio/build/display/littlefs.bin out/display-filesystem.bin
+        pio run -t buildfs -e display-long
+        cp .pio/build/display-long/littlefs.bin out/display-filesystem.bin
     - name: Deploy to GitHub Pages subdirectory
       uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453
       with:

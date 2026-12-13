@@ -1,4 +1,7 @@
 #include "DefaultUI.h"
+// #include <cstdarg>
+// #include <cstdio>
+// #include <cstring>
 
 #include <WiFi.h>
 #include <display/core/Controller.h>
@@ -9,6 +12,7 @@
 #ifndef GAGGIMATE_SIM // hardware panel drivers are device-only
 #include <display/drivers/AmoledDisplayDriver.h>
 #include <display/drivers/LilyGoDriver.h>
+#include <display/drivers/LillyGoTDisplayLongDriver.h>
 #include <display/drivers/WaveshareDriver.h>
 #include <display/drivers/common/LV_Helper.h>
 #endif

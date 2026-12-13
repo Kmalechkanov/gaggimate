@@ -21,8 +21,16 @@ static lv_color_t *buf1 = NULL;
 
 /* Display flushing */
 static void disp_flush(lv_disp_drv_t *disp_drv, const lv_area_t *area, lv_color_t *color_p) {
-    static_cast<Display *>(disp_drv->user_data)
-        ->pushColors(area->x1, area->y1, area->x2 + 1, area->y2 + 1, reinterpret_cast<uint16_t *>(color_p));
+    Display *disp = static_cast<Display *>(disp_drv->user_data);
+    if (!disp) {
+        lv_disp_flush_ready(disp_drv);
+        return;
+    }
+    
+    uint16_t width  = area->x2 - area->x1 + 1;
+    uint16_t height = area->y2 - area->y1 + 1;
+    disp->pushColors(area->x1, area->y1, width, height, (uint16_t *)color_p);
+    // disp->pushColors(area->x1, area->y1, width, height, reinterpret_cast<uint16_t *> color_p);
     lv_disp_flush_ready(disp_drv);
 }
 
@@ -58,6 +66,15 @@ const char *lvgl_helper_get_fs_filename(const char *filename) {
     return path.c_str();
 }
 
+static void alignRedrawArea(lv_disp_drv_t *, lv_area_t *area) {
+    // LVGL clips the invalidated area first. Both panel dimensions are even.
+    // Expand before rendering so the flush buffer includes the extra edge pixels.
+    area->x1 &= ~1;
+    area->y1 &= ~1;
+    area->x2 |= 1;
+    area->y2 |= 1;
+}
+
 void beginLvglHelper(Display &board, bool debug) {
 
     lv_init();
@@ -85,6 +102,7 @@ void beginLvglHelper(Display &board, bool debug) {
     disp_drv.hor_res = board.width();
     disp_drv.ver_res = board.height();
     disp_drv.flush_cb = disp_flush;
+    disp_drv.rounder_cb = board.requiresEvenRedrawArea() ? alignRedrawArea : nullptr;
     disp_drv.draw_buf = &draw_buf;
     disp_drv.full_refresh = 0;
     disp_drv.direct_mode = board.supportsDirectMode();

@@ -44,6 +44,7 @@
 #include <Preferences.h>
 #include <display/drivers/AmoledDisplayDriver.h>
 #include <display/drivers/LilyGoDriver.h>
+#include <display/drivers/LillyGoTDisplayLongDriver.h>
 #include <display/drivers/WaveshareDriver.h>
 #endif
 
@@ -67,6 +68,25 @@ void Controller::setup() {
     if (!LittleFS.begin(true, "/littlefs", 16)) {
         Serial.println(F("An Error has occurred while mounting LittleFS"));
     }
+    
+    // if (!LittleFS.begin(false)) {
+    //     ESP_LOGI(LOG_TAG, "LittleFS mount failed, formatting...");
+    //     if (!LittleFS.format()) {
+    //         ESP_LOGI(LOG_TAG, "LittleFS FORMAT FAILED (fatal)");
+    //         while (true) {
+    //             delay(1000);
+    //         }
+    //     }
+    //     if (!LittleFS.begin(false)) {
+    //         ESP_LOGI(LOG_TAG, "LittleFS mount failed after format (fatal)");
+    //         while (true) {
+    //             delay(1000);
+    //         }
+    //     }
+    // }
+    // ESP_LOGI(LOG_TAG, "LittleFS mounted successfully");
+
+    // settings.setup();
 
     setupPanel();
 
@@ -168,7 +188,7 @@ void Controller::connect() {
 
 #if !defined(GAGGIMATE_HEADLESS) && !defined(GAGGIMATE_SIM)
 // NVS values for the cached panel detection result (GM-140) — only append, never renumber
-enum PanelModel : uint8_t { PANEL_UNKNOWN = 0, PANEL_LILYGO = 1, PANEL_AMOLED = 2, PANEL_WAVESHARE = 3 };
+enum PanelModel : uint8_t { PANEL_UNKNOWN = 0, PANEL_LILYGO = 1, PANEL_AMOLED = 2, PANEL_WAVESHARE = 3, PANEL_LILYGO_LONG = 4 };
 #endif
 
 // Hidden, so an interrupted copy still counts as an empty card and is retried on next boot.
@@ -206,11 +226,15 @@ void Controller::setupPanel() {
     // and skip the multi-second probing chain on subsequent boots (GM-140).
     Preferences panelPrefs;
     panelPrefs.begin("panel", false);
-    uint8_t model = panelPrefs.getUChar("driver", PANEL_UNKNOWN);
+    panelPrefs.putUChar("driver", PANEL_LILYGO_LONG);
+    uint8_t model = panelPrefs.getUChar("driver", PANEL_LILYGO_LONG);
     if (model != PANEL_UNKNOWN) {
         // Drop the cache before init so a crash here falls back to full detection
         panelPrefs.remove("driver");
         switch (model) {
+        case PANEL_LILYGO_LONG:
+            driver = LillyGoTDisplayLongDriver::getInstance();
+            break;
         case PANEL_LILYGO:
             driver = LilyGoDriver::getInstance();
             break;
@@ -224,7 +248,10 @@ void Controller::setupPanel() {
         }
     }
     if (driver == nullptr) {
-        if (LilyGoDriver::getInstance()->isCompatible()) {
+        if (LillyGoTDisplayLongDriver::getInstance()->isCompatible()) {
+            driver = LillyGoTDisplayLongDriver::getInstance();
+            model = PANEL_LILYGO_LONG;
+        } else if (LilyGoDriver::getInstance()->isCompatible()) {
             driver = LilyGoDriver::getInstance();
             model = PANEL_LILYGO;
         } else if (AmoledDisplayDriver::getInstance()->isCompatible()) {

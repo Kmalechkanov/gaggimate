@@ -12,6 +12,7 @@ class Display {
     virtual uint16_t height() = 0;
     virtual uint8_t getPoint(int16_t *x, int16_t *y, uint8_t get_point) = 0;
     virtual bool supportsDirectMode() = 0;
+    virtual bool requiresEvenRedrawArea() const { return false; }
 
   protected:
     uint8_t _rotation;
