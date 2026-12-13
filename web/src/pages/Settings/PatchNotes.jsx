@@ -8,7 +8,7 @@ import { Spinner } from '../../components/Spinner.jsx';
 import { Markdown } from '../../components/Markdown.jsx';
 import TabBar from '../../components/TabBar.jsx';
 
-const API = 'https://api.github.com/repos/jniebuhr/gaggimate';
+const API = 'https://api.github.com/repos/Kmalechkanov/gaggimate';
 
 // `git describe` strings look like v1.8.0-12-gabc1234[-dirty]; a plain tag has no -g part. The device
 // reports the latest version without its leading v (1.9.0), but the GitHub tag is v1.9.0.
@@ -29,6 +29,15 @@ async function gh(path) {
   return res.json();
 }
 
+// Fork OTA versions embed a split GitHub Actions run ID. Nightly has a moving tag, so
+// resolve the exact commit from the run instead of treating its version as a tag.
+async function commitRef(ref) {
+  const legoRun = ref.match(/^v\d+\.\d+\.\d+-lego-(\d+)-(\d{6})$/);
+  if (!legoRun) return ref;
+  const run = await gh(`actions/runs/${legoRun[1]}${legoRun[2]}`);
+  return run.head_sha;
+}
+
 // Unpaged, compare returns the newest 250 commits and total_commits; paging would not help, since
 // page 1 always carries up to 300 file patches (MBs) and an older range belongs in the release tabs.
 async function commitsSinceInstalled(installed, latest) {
@@ -37,7 +46,8 @@ async function commitsSinceInstalled(installed, latest) {
   // An empty latestVersion means the device's update check failed or hasn't run yet, not "up to date".
   if (!base || !head) throw new Error(t`The firmware version is not known yet`);
   if (head === base) return { commits: [], total: 0 };
-  const res = await gh(`compare/${base}...${head}`);
+  const [baseRef, headRef] = await Promise.all([commitRef(base), commitRef(head)]);
+  const res = await gh(`compare/${baseRef}...${headRef}`);
   return { commits: res.commits.reverse(), total: res.total_commits };
 }
 
