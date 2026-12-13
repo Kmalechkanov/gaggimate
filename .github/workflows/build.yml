@@ -1,123 +1,63 @@
 on:
   push:
-    tags:
-      - "v*" # one-off tags from scripts/release.sh must not reach the stable channel
+    branches:
+      - release
 
 name: Build
+concurrency:
+  group: lego-ota-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   ota-testbench:
     uses: ./.github/workflows/ota-testbench.yml
   build:
     needs: ota-testbench
     runs-on: ubuntu-latest
-    # Holds RELEASE_SIGNING_KEY. The environment only admits master and v* tags, so no other branch or
-    # pull request can get at the key that devices trust.
-    environment: release-signing
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
-          fetch-tags: true
-          fetch-depth: 0
           submodules: 'recursive'
-      - uses: actions/cache@v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cache/pip
             ~/.platformio/.cache
           key: ${{ runner.os }}-pio
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
       - name: Install PlatformIO Core
         run: pip install --upgrade platformio
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: 'npm'
           cache-dependency-path: web/package-lock.json
       - name: Add version
         run: |
+          # Run IDs are shared across both workflows. Split the number to fit ESP32 version comparison.
+          version=$(printf 'v1.6.2-lego-%d-%06d' "$((GITHUB_RUN_ID / 1000000))" "$((GITHUB_RUN_ID % 1000000))")
+          echo "GAGGIMATE_FORK_VERSION=$version" >> "$GITHUB_ENV"
           mkdir -p out
-          mkdir -p upload/display
-          mkdir -p upload/headless
-          mkdir -p upload/controller
-          git tag -d nightly
-          git tag -d db
-          git describe --tags --dirty --match "v*" > out/version.txt
+          printf '%s\n' "$version" > out/version.txt
       - name: Build Web
-        run: ./scripts/build_webui.sh
-      - name: Package app web bundle
-        # Live update for the native app (web/src/app/updates.js), attached to the same release as the firmware.
-        run: BUNDLE_VERSION="$(cat out/version.txt)" web/scripts/package-app-bundle.sh out "${{ github.ref_name }}"
+        run: bash scripts/build_webui.sh
       - name: Build controller
         run: |
           pio run -e controller
           cp .pio/build/controller/firmware.bin out/board-firmware.bin
-          cp .pio/build/controller/partitions.bin out/board-partitions.bin
-          cp .pio/build/controller/bootloader.bin out/board-bootloader.bin
-          cp .pio/build/controller/firmware.bin upload/controller/firmware.bin
-          cp .pio/build/controller/partitions.bin upload/controller/partitions.bin
-          cp .pio/build/controller/bootloader.bin upload/controller/bootloader.bin
-      - uses: ./.github/actions/upload-firmware
-        env:
-          UPDATE_SERVER_HOST: ${{ secrets.UPDATE_SERVER_HOST }}
-          UPDATE_SERVER_API_KEY: ${{ secrets.UPDATE_SERVER_API_KEY }}
-          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
-        with:
-          channel: 'stable'
-          target: 'controller'
-          firmware_dir: 'upload/controller'
-      - name: Build display FS
-        run: |
-          pio run -t buildfs -e display
-          cp .pio/build/display/littlefs.bin out/display-filesystem.bin
-          cp .pio/build/display/littlefs.bin out/display-headless-filesystem.bin
-          cp .pio/build/display/littlefs.bin upload/display/filesystem.bin
-          cp .pio/build/display/littlefs.bin upload/headless/filesystem.bin
       - name: Build display
         run: |
-          pio run -e display
-          cp .pio/build/display/firmware.bin out/display-firmware.bin
-          cp .pio/build/display/partitions.bin out/display-partitions.bin
-          cp .pio/build/display/bootloader.bin out/display-bootloader.bin
-          cp .pio/build/display/firmware.bin upload/display/firmware.bin
-          cp .pio/build/display/partitions.bin upload/display/partitions.bin
-          cp .pio/build/display/bootloader.bin upload/display/bootloader.bin
-      - uses: ./.github/actions/upload-firmware
-        env:
-          UPDATE_SERVER_HOST: ${{ secrets.UPDATE_SERVER_HOST }}
-          UPDATE_SERVER_API_KEY: ${{ secrets.UPDATE_SERVER_API_KEY }}
-          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
-        with:
-          channel: 'stable'
-          target: 'display'
-          firmware_dir: 'upload/display'
-          firmware_files: 'bootloader.bin,partitions.bin,firmware.bin,filesystem.bin'
-      - name: Build headless
-        run: |
-          pio run -e display-headless
-          cp .pio/build/display-headless/firmware.bin out/display-headless-firmware.bin
-          cp .pio/build/display-headless/partitions.bin out/display-headless-partitions.bin
-          cp .pio/build/display-headless/bootloader.bin out/display-headless-bootloader.bin
-          cp .pio/build/display-headless/firmware.bin upload/headless/firmware.bin
-          cp .pio/build/display-headless/partitions.bin upload/headless/partitions.bin
-          cp .pio/build/display-headless/bootloader.bin upload/headless/bootloader.bin
-      - uses: ./.github/actions/upload-firmware
-        env:
-          UPDATE_SERVER_HOST: ${{ secrets.UPDATE_SERVER_HOST }}
-          UPDATE_SERVER_API_KEY: ${{ secrets.UPDATE_SERVER_API_KEY }}
-          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
-        with:
-          channel: 'stable'
-          target: 'headless'
-          firmware_dir: 'upload/headless'
-          firmware_files: 'bootloader.bin,partitions.bin,firmware.bin,filesystem.bin'
+          pio run -e display-long
+          cp .pio/build/display-long/firmware.bin out/display-firmware.bin
       - name: Archive Firmware Files
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: gaggimate-firmware
-          path: "out/*"
+          path: out/*
+          if-no-files-found: error
 
   release:
     needs: build
@@ -126,15 +66,20 @@ jobs:
       contents: write
     steps:
       - name: Download Firmware Files
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: gaggimate-firmware
           path: release
       - name: Release Firmware
-        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd
-        if: startsWith(github.ref, 'refs/tags/')
-        with:
-          artifacts: release/*.bin,release/app-web.zip,release/app-web.json
-          generateReleaseNotes: true
-          allowUpdates: true
-          token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(cat release/version.txt)
+          if gh release view "$version" >/dev/null 2>&1; then
+            gh release upload "$version" release/* --clobber
+          else
+            gh release create "$version" release/* --target "$GITHUB_SHA" --latest \
+              --title "LEGO OTA $version" \
+              --notes "For the T-Display S3 Long and GaggiMate Pro LEGO controller. Built from $GITHUB_SHA."
+          fi
