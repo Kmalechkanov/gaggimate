@@ -1,0 +1,78 @@
+name: Build Web Image
+
+on:
+  push:
+    branches:
+      - release
+      - feature/LillyGoS3Long
+    paths:
+      - 'web/**'
+      - '.github/workflows/build-web-image.yml'
+
+concurrency:
+  group: web-image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: github.repository == 'Kmalechkanov/gaggimate'
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/kmalechkanov/gaggimate-web
+      CHANNEL: ${{ github.ref_name == 'release' && 'release' || 'feature' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: docker/setup-buildx-action@v4.4.1
+      - uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Build and publish
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: web
+          file: web/docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.CHANNEL }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+      - name: Verify the served UI and device proxy
+        run: |
+          python3 - <<'PYTHON' &
+          from http.server import BaseHTTPRequestHandler, HTTPServer
+
+          class Controller(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  if self.path == '/api/status':
+                      self.send_response(200)
+                      self.end_headers()
+                      self.wfile.write(b'mock-controller')
+                  elif self.path == '/ws' and self.headers.get('Upgrade') == 'websocket':
+                      self.send_response(101)
+                      self.send_header('Connection', 'Upgrade')
+                      self.send_header('Upgrade', 'websocket')
+                      self.end_headers()
+                  else:
+                      self.send_error(404)
+
+          HTTPServer(('127.0.0.1', 18081), Controller).serve_forever()
+          PYTHON
+          docker run -d --name gaggimate-web-test --network host \
+            -e GAGGIMATE_HOST=127.0.0.1:18081 "$IMAGE:$CHANNEL"
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1/ -o /tmp/gaggimate-index.html
+          grep -q '/assets/' /tmp/gaggimate-index.html
+          test "$(curl -fsS http://127.0.0.1/api/status)" = mock-controller
+          python3 - <<'PYTHON'
+          from http.client import HTTPConnection
+
+          connection = HTTPConnection('127.0.0.1', timeout=5)
+          connection.request('GET', '/ws', headers={'Connection': 'Upgrade', 'Upgrade': 'websocket'})
+          assert connection.getresponse().status == 101
+          PYTHON
