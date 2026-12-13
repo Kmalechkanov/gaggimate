@@ -1,0 +1,71 @@
+name: LEGO OTA
+
+on:
+  push:
+    branches:
+      - feature/LillyGoS3Long
+      - release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lego-ota-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Kmalechkanov/gaggimate'
+    runs-on: ubuntu-latest
+    env:
+      GAGGIMATE_FORK_VERSION: v1.6.2-lego-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install PlatformIO
+        run: python -m pip install platformio
+      - name: Build Long display and LEGO controller
+        run: |
+          bash scripts/build_webui.sh
+          pio run -e display-long -e controller
+          mkdir -p ota
+          cp .pio/build/display-long/firmware.bin ota/display-firmware.bin
+          cp .pio/build/controller/firmware.bin ota/board-firmware.bin
+          printf '%s\n' "$GAGGIMATE_FORK_VERSION" > ota/version.txt
+      - uses: actions/upload-artifact@v8
+        with:
+          name: lego-ota-${{ env.GAGGIMATE_FORK_VERSION }}
+          path: ota/
+          if-no-files-found: error
+      - name: Publish Latest OTA
+        if: github.ref_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GAGGIMATE_FORK_VERSION" >/dev/null 2>&1; then
+            gh release upload "$GAGGIMATE_FORK_VERSION" ota/* --clobber
+          else
+            gh release create "$GAGGIMATE_FORK_VERSION" ota/* --target "$GITHUB_SHA" --latest \
+              --title "LEGO OTA $GAGGIMATE_FORK_VERSION" \
+              --notes "For the T-Display S3 Long and GaggiMate Pro LEGO controller. Built from $GITHUB_SHA."
+          fi
+      - name: Publish Nightly OTA
+        if: github.ref_name == 'feature/LillyGoS3Long'
+        uses: andelf/nightly-release@c5ed4bdb7c1da04a4fa1e40bc5e67306f682563b
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          tag_name: nightly
+          name: LEGO Nightly ${{ env.GAGGIMATE_FORK_VERSION }}
+          prerelease: true
+          body: For the T-Display S3 Long and GaggiMate Pro LEGO controller.
+          files: ota/*
