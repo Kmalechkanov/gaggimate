@@ -1125,7 +1125,7 @@
               "objID": "909d1487-0c33-4a9d-cb19-b613ceeb7d2a",
               "type": "LVGLImageWidget",
               "left": 0,
-              "top": 0,
+              "top": 5,
               "width": 392,
               "height": 53,
               "customInputs": [],
@@ -1183,7 +1183,7 @@
               "objID": "d6256ec7-e928-410c-d3c4-b375efdbb29d",
               "type": "LVGLImageWidget",
               "left": 0,
-              "top": 55,
+              "top": 60,
               "width": 48,
               "height": 48,
               "customInputs": [],
@@ -1721,7 +1721,7 @@
               "type": "LVGLContainerWidget",
               "left": 0,
               "top": 0,
-              "width": 500,
+              "width": 600,
               "height": 180,
               "customInputs": [],
               "customOutputs": [],
@@ -3659,7 +3659,7 @@
                     "conditionalStyles": [],
                     "childStyles": []
                   },
-                  "hiddenInEditor": true,
+                  "hiddenInEditor": false,
                   "timeline": [],
                   "eventHandlers": [],
                   "leftUnit": "px",
@@ -3682,7 +3682,7 @@
                         "conditionalStyles": [],
                         "childStyles": []
                       },
-                      "hiddenInEditor": true,
+                      "hiddenInEditor": false,
                       "timeline": [],
                       "eventHandlers": [
                         {
@@ -3747,7 +3747,7 @@
                         "conditionalStyles": [],
                         "childStyles": []
                       },
-                      "hiddenInEditor": true,
+                      "hiddenInEditor": false,
                       "timeline": [],
                       "eventHandlers": [
                         {
@@ -3807,7 +3807,7 @@
                         "conditionalStyles": [],
                         "childStyles": []
                       },
-                      "hiddenInEditor": true,
+                      "hiddenInEditor": false,
                       "timeline": [],
                       "eventHandlers": [
                         {
@@ -3958,7 +3958,6 @@
                     "DEFAULT": {
                       "align": "CENTER",
                       "bg_color": "Dark",
-                      "bg_opa": 255,
                       "radius": 180
                     }
                   }
@@ -4380,7 +4379,7 @@
               "type": "LVGLContainerWidget",
               "left": 0,
               "top": 0,
-              "width": 520,
+              "width": 600,
               "height": 180,
               "customInputs": [],
               "customOutputs": [],
@@ -4402,7 +4401,7 @@
                   "type": "LVGLContainerWidget",
                   "left": 0,
                   "top": 0,
-                  "width": 500,
+                  "width": 600,
                   "height": 180,
                   "customInputs": [],
                   "customOutputs": [],
@@ -4604,9 +4603,9 @@
                       "objID": "5441a52d-068e-4ae7-8356-3d5a63944f42",
                       "type": "LVGLLabelWidget",
                       "left": 0,
-                      "top": 40,
+                      "top": 25,
                       "width": 320,
-                      "height": 50,
+                      "height": 25,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
@@ -4640,7 +4639,7 @@
                         "definition": {
                           "MAIN": {
                             "DEFAULT": {
-                              "text_font": "MONTSERRAT_34",
+                              "text_font": "MONTSERRAT_20",
                               "align": "CENTER",
                               "text_align": "CENTER"
                             }
@@ -4951,7 +4950,7 @@
                         "conditionalStyles": [],
                         "childStyles": []
                       },
-                      "hiddenInEditor": true,
+                      "hiddenInEditor": false,
                       "timeline": [],
                       "eventHandlers": [],
                       "identifier": "Image9",
@@ -5113,7 +5112,7 @@
                       "objID": "b18ffb74-9d79-40ef-a25d-6e645a935634",
                       "type": "LVGLLabelWidget",
                       "left": 0,
-                      "top": 20,
+                      "top": -15,
                       "width": 320,
                       "height": 20,
                       "customInputs": [],
@@ -5322,7 +5321,7 @@
                   "type": "LVGLContainerWidget",
                   "left": 0,
                   "top": 0,
-                  "width": 500,
+                  "width": 600,
                   "height": 180,
                   "customInputs": [],
                   "customOutputs": [],
@@ -5344,7 +5343,7 @@
                     {
                       "objID": "15fa4df4-3ee9-4f5e-bd3a-68260c0cb5c5",
                       "type": "LVGLLabelWidget",
-                      "left": -225,
+                      "left": -200,
                       "top": 70,
                       "width": 60,
                       "height": 30,
@@ -5402,7 +5401,7 @@
                       "type": "LVGLLabelWidget",
                       "left": -200,
                       "top": -50,
-                      "width": 100,
+                      "width": 200,
                       "height": 30,
                       "customInputs": [],
                       "customOutputs": [],
@@ -5519,7 +5518,7 @@
                       "objID": "06c8555c-ef11-485e-a1f2-7a5f5e8469f9",
                       "type": "LVGLChartWidget",
                       "left": 80,
-                      "top": 0,
+                      "top": 20,
                       "width": 340,
                       "height": 100,
                       "customInputs": [],
@@ -5569,7 +5568,7 @@
                     {
                       "objID": "ab045d36-b203-4a34-99ed-1b2313e1644e",
                       "type": "LVGLLabelWidget",
-                      "left": -170,
+                      "left": -200,
                       "top": 70,
                       "width": 60,
                       "height": 30,
@@ -5627,7 +5626,7 @@
                       "objID": "c3fd092e-9243-475d-8b41-99f9c7e6a110",
                       "type": "LVGLContainerWidget",
                       "left": 80,
-                      "top": -65,
+                      "top": -49,
                       "width": 340,
                       "height": 20,
                       "customInputs": [],
@@ -6140,6 +6139,13 @@
               "handlerType": "action",
               "action": "onScreenLoad",
               "userData": 0
+            },
+            {
+              "objID": "90934975-12f0-434a-ab37-6bcf01d46589",
+              "eventName": "GESTURE",
+              "handlerType": "action",
+              "action": "onScreenSwipe",
+              "userData": 0
             }
           ],
           "leftUnit": "px",
@@ -6210,7 +6216,7 @@
               "type": "LVGLContainerWidget",
               "left": 0,
               "top": 0,
-              "width": 500,
+              "width": 600,
               "height": 100,
               "customInputs": [],
               "customOutputs": [],
@@ -6803,8 +6809,8 @@
             {
               "objID": "aec9236d-e94c-4f2b-e96a-beb7c7482234",
               "type": "LVGLImageWidget",
-              "left": -295,
-              "top": 65,
+              "left": -350,
+              "top": 0,
               "width": 40,
               "height": 40,
               "customInputs": [],
@@ -6833,6 +6839,7 @@
               "heightUnit": "content",
               "children": [],
               "widgetFlags": "ADV_HITTEST|CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlag": false,
               "hiddenFlagType": "literal",
               "clickableFlag": true,
               "clickableFlagType": "literal",
@@ -6869,8 +6876,8 @@
             {
               "objID": "601ac74e-b9e1-4bf7-9552-8688a09a134f",
               "type": "LVGLImageWidget",
-              "left": 295,
-              "top": 65,
+              "left": 350,
+              "top": 0,
               "width": 40,
               "height": 40,
               "customInputs": [],
@@ -6898,6 +6905,7 @@
               "heightUnit": "content",
               "children": [],
               "widgetFlags": "ADV_HITTEST|CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlag": false,
               "hiddenFlagType": "literal",
               "clickableFlag": true,
               "clickableFlagType": "literal",
@@ -9352,7 +9360,7 @@
               "type": "LVGLContainerWidget",
               "left": 0,
               "top": 0,
-              "width": 500,
+              "width": 600,
               "height": 180,
               "customInputs": [],
               "customOutputs": [],
@@ -9601,7 +9609,7 @@
                   "type": "LVGLLabelWidget",
                   "left": -100,
                   "top": 55,
-                  "width": 200,
+                  "width": 400,
                   "height": 21,
                   "customInputs": [],
                   "customOutputs": [],
@@ -9709,7 +9717,7 @@
                   "type": "LVGLLabelWidget",
                   "left": -100,
                   "top": 0,
-                  "width": 200,
+                  "width": 400,
                   "height": 21,
                   "customInputs": [],
                   "customOutputs": [],
@@ -9815,7 +9823,7 @@
                 {
                   "objID": "656a95e5-9da6-48a8-eed5-5755066be987",
                   "type": "LVGLQRCodeWidget",
-                  "left": 140,
+                  "left": 200,
                   "top": 0,
                   "width": 160,
                   "height": 160,

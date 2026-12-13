@@ -1,16 +1,16 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[gaggimate.eez-project]:/userPages/8",
-    "selectedUserWidgetObject": "[gaggimate.eez-project]:/userWidgets/1",
-    "selectedActionObject": "[gaggimate.eez-project]:/actions/39",
-    "selectedGlobalVariableObject": "[gaggimate.eez-project]:/variables/globalVariables/9",
-    "selectedStructureObject": "[gaggimate.eez-project]:/variables/structures/1",
-    "selectedThemeObject": "[gaggimate.eez-project]:/themes/0",
+    "selectedUserPageObject": "[gaggimate.eez-project]:/userPages/3",
+    "selectedUserWidgetObject": "[gaggimate.eez-project]:/userWidgets/0",
+    "selectedActionObject": "[gaggimate.eez-project]:/actions/35",
+    "selectedGlobalVariableObject": "[gaggimate.eez-project]:/variables/globalVariables/4",
+    "selectedStructureObject": "[gaggimate.eez-project]:/variables/structures/0",
+    "selectedThemeObject": "[gaggimate.eez-project]:/themes/1",
     "selectedThemeColorObject": "[gaggimate.eez-project]:/colors/1",
     "selectedFontObject": "[gaggimate.eez-project]:/fonts/0",
     "selectedBitmapObject": "[gaggimate.eez-project]:/bitmaps/9",
     "subnavigationSelectedItems": {
-      "variables-tab/sub-navigation/selected-item": "Structs"
+      "variables-tab/sub-navigation/selected-item": "Actions"
     }
   },
   "layoutModel": {
@@ -198,17 +198,40 @@
               "type": "tabset",
               "id": "EDITORS",
               "weight": 46.47304077762655,
+              "selected": 1,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
               "children": [
                 {
                   "type": "tab",
-                  "id": "#cc90c56e-b38e-4ab9-956f-1fb808b5b9e6",
-                  "name": "NewProfileScreen",
+                  "id": "#80f70429-d3a1-436e-9e1b-c08a2e686a68",
+                  "name": "onScreenSwipe",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[gaggimate.eez-project]:/userPages/8",
+                    "objectPath": "[gaggimate.eez-project]:/actions/35",
                     "permanent": false
+                  },
+                  "icon": "material:code"
+                },
+                {
+                  "type": "tab",
+                  "id": "#d7a11790-cf70-4490-a73d-e7132277e940",
+                  "name": "MenuScreenNew",
+                  "component": "editor",
+                  "config": {
+                    "objectPath": "[gaggimate.eez-project]:/userPages/3",
+                    "permanent": false
+                  },
+                  "icon": "svg:page"
+                },
+                {
+                  "type": "tab",
+                  "id": "#cc90c56e-b38e-4ab9-956f-1fb808b5b9e6",
+                  "name": "BrewScreen",
+                  "component": "editor",
+                  "config": {
+                    "objectPath": "[gaggimate.eez-project]:/userPages/1",
+                    "permanent": true
                   },
                   "icon": "svg:page"
                 },
@@ -233,17 +256,6 @@
                     "permanent": true
                   },
                   "icon": "svg:page"
-                },
-                {
-                  "type": "tab",
-                  "id": "#acbf425d-f9ac-457e-90c1-4ea068d04b16",
-                  "name": "onProfileDetailToggle",
-                  "component": "editor",
-                  "config": {
-                    "objectPath": "[gaggimate.eez-project]:/actions/39",
-                    "permanent": false
-                  },
-                  "icon": "material:code"
                 },
                 {
                   "type": "tab",
@@ -279,8 +291,7 @@
                   },
                   "icon": "svg:page"
                 }
-              ],
-              "active": true
+              ]
             },
             {
               "type": "row",
@@ -323,7 +334,8 @@
                       "enableClose": false,
                       "icon": "svg:breakpoints_panel"
                     }
-                  ]
+                  ],
+                  "active": true
                 }
               ]
             }
@@ -1010,7 +1022,8 @@
                       "component": "themes",
                       "enableClose": false
                     }
-                  ]
+                  ],
+                  "active": true
                 },
                 {
                   "type": "tabset",
@@ -1026,8 +1039,7 @@
                       "component": "colors",
                       "enableClose": false
                     }
-                  ],
-                  "active": true
+                  ]
                 }
               ]
             }
@@ -1168,10 +1180,10 @@
       },
       "transform": {
         "translate": {
-          "x": -205,
-          "y": -200.000244140625
+          "x": -151.48000000000002,
+          "y": -165.89021484375002
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1204,7 +1216,7 @@
           "x": -224,
           "y": -267.5367431640625
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1215,13 +1227,11 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {},
           "1": {
             "0": {},
-            "2": {
-              "0": {},
-              "$selected": true
-            },
+            "1": {},
+            "2": {},
+            "3": {},
             "4": {}
           },
           "2": {
@@ -1244,9 +1254,9 @@
       "transform": {
         "translate": {
           "x": -192.82500000000002,
-          "y": -233.37559509277338
+          "y": -113.37559509277338
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1257,10 +1267,15 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {},
+          "0": {
+            "$selected": true
+          },
           "1": {
+            "0": {},
             "1": {
-              "5": {}
+              "3": {},
+              "5": {},
+              "7": {}
             }
           }
         }
@@ -1277,9 +1292,9 @@
       "transform": {
         "translate": {
           "x": -239.5,
-          "y": -216.89990234375
+          "y": -456.89990234375
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1291,9 +1306,7 @@
       "selectionBack": {
         "0": {},
         "3": {},
-        "4": {},
-        "7": {},
-        "8": {}
+        "4": {}
       }
     },
     "[gaggimate.eez-project]:/lvglStyles/styles[tree-state]": {
@@ -1322,9 +1335,9 @@
       "transform": {
         "translate": {
           "x": -213.60000000000002,
-          "y": -235.17001953125
+          "y": 124.82998046875002
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1339,12 +1352,15 @@
           "1": {
             "0": {},
             "2": {},
+            "3": {},
             "4": {}
           },
           "2": {
             "0": {},
             "1": {}
-          }
+          },
+          "3": {},
+          "5": {}
         }
       }
     },
@@ -1370,7 +1386,7 @@
           "x": -213.60000000000002,
           "y": -235.17001953125
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1402,7 +1418,7 @@
           "x": -240,
           "y": -240
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1438,7 +1454,7 @@
           "x": -240,
           "y": -247
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -1449,18 +1465,12 @@
       "selectionFront": {},
       "selectionBack": {
         "0": {
-          "0": {
-            "$selected": true
-          },
+          "0": {},
           "1": {
-            "1": {
-              "0": {},
-              "1": {
-                "1": {}
-              },
-              "2": {}
-            },
-            "2": {}
+            "1": {},
+            "2": {
+              "$selected": true
+            }
           }
         }
       }
@@ -1937,6 +1947,7 @@
         "0": {
           "0": {},
           "1": {
+            "0": {},
             "1": {},
             "2": {},
             "3": {},
@@ -1947,9 +1958,9 @@
       "transform": {
         "translate": {
           "x": -240,
-          "y": -562.4315185546875
+          "y": -202.4315185546875
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -2014,15 +2025,10 @@
         "0": {
           "0": {},
           "1": {
-            "1": {
-              "1": {
-                "0": {
-                  "1": {}
-                }
-              }
-            },
-            "2": {}
-          }
+            "1": {}
+          },
+          "2": {},
+          "4": {}
         }
       },
       "transform": {
@@ -2030,7 +2036,7 @@
           "x": -236,
           "y": -216.6121826171875
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -2086,15 +2092,17 @@
           "1": {},
           "2": {
             "$selected": true
-          }
+          },
+          "3": {},
+          "5": {}
         }
       },
       "transform": {
         "translate": {
-          "x": -240,
-          "y": -90.6121826171875
+          "x": -422.9722222222222,
+          "y": -73.93358696831596
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -2148,10 +2156,10 @@
       "selection": {},
       "transform": {
         "translate": {
-          "x": 0,
-          "y": 0
+          "x": 30.360000000000014,
+          "y": 560.2425
         },
-        "scale": 1
+        "scale": 0.67
       }
     },
     "[gaggimate.eez-project]:/actions/34[flow-state]": {
@@ -2251,7 +2259,7 @@
           "x": -219,
           "y": -171.047119140625
         },
-        "scale": 0.9
+        "scale": 1.1
       },
       "timeline": {
         "isEditorActive": false,
@@ -2289,6 +2297,16 @@
         },
         "scale": 1
       }
+    },
+    "[gaggimate.eez-project]:/actions/7[flow-state]": {
+      "selection": {},
+      "transform": {
+        "translate": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1
+      }
     }
   },
   "activeOutputSection": 0,
@@ -2297,16 +2315,15 @@
   "searchMatchWholeWord": false,
   "replaceEnabled": false,
   "replaceText": "",
-  "pageRuntimeFrontFace": false,
+  "pageRuntimeFrontFace": true,
   "breakpoints": {},
   "watchExpressions": [],
   "showComponentDescriptions": true,
   "logsPanelFilter": "all",
   "selectedStylePropertyName": "",
   "lvglPart": "MAIN",
-  "lvglState": "CHECKED",
+  "lvglState": "DEFAULT",
   "lvglExpandedPropertiesGroup": [
-    "POSITION AND SIZE",
     "IMAGE",
     "SHADOW",
     "OUTLINE",
@@ -2317,11 +2334,12 @@
     "BORDER",
     "LAYOUT",
     "MISCELLANEOUS",
-    "BACKGROUND"
+    "BACKGROUND",
+    "POSITION AND SIZE"
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,
-  "flowZoom": 0.9,
+  "flowZoom": 1.1,
   "implementationLanguage": "C++",
   "openDialogDefaultPath": "/Users/jniebuhr/SquareLine/examples/Smartwatch/assets/fonts/Montserrat-Medium.ttf"
 }
